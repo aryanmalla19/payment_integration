@@ -16,3 +16,19 @@ if (! function_exists('esewa_signature_hash')) {
         return base64_encode($s);
     }
 }
+
+
+if(! function_exists('connectips_signature_hash')) {
+    function connectips_signature_hash(array $signatureData, string $path): string
+    {
+        $message = "MERCHANTID={$signatureData['MERCHANTID']},APPID={$signatureData['APPID']},APPNAME={$signatureData['APPNAME']},TXNID={$signatureData['TXNID']},TXNDATE={$signatureData['TXNDATE']},TXNCRNCY={$signatureData['TXNCRNCY']},TXNAMT={$signatureData['TXNAMT']},REFERENCEID={$signatureData['REFERENCEID']},REMARKS={$signatureData['REMARKS']},PARTICULARS={$signatureData['PARTICULARS']},TOKEN={$signatureData['TOKEN']}";
+
+        $digestMessage = hash('sha256', $message, true);
+
+        $privateKey = openssl_pkey_get_private(file_get_contents(storage_path($path)));
+
+        openssl_sign($digestMessage, $signature, $privateKey, OPENSSL_ALGO_SHA256);
+
+        return base64_encode($signature);
+    }
+}

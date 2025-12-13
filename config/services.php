@@ -45,6 +45,13 @@ return [
             'code' => env('ESEWA_PRODUCT_CODE', 'EPAYTEST'),
             'key' => env('ESEWA_API_KEY'),
         ],
+        'connectips' => [
+            'url' => env('CONNECTIPS_API_URL', 'https://uat.connectips.com/api/'),
+            'merchantId' => env('CONNECTIPS_MERCHANT_ID'),
+            'appId' => env('CONNECTIPS_APP_ID'),
+            'appName' => env('CONNECTIPS_APP_NAME'),
+            'privateKeyPath' => env('CONNECTIPS_PRIVATE_KEY_PATH'),
+        ],
     ],
 
 ];

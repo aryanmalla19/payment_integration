@@ -50,7 +50,7 @@ class EsewaPaymentGateway extends BasePaymentGateway
             ...$payload,
         ];
 
-        return view('components.esewa', ['payload' => $payload, 'url' => $url]);
+        return view('components.payment', ['payload' => $payload, 'url' => $url]);
     }
 
     public function verify(array $payload): EsewaVerifyResponse
