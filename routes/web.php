@@ -53,3 +53,16 @@ Route::get('payment/khalti/success', function (Request $request, KhaltiPaymentGa
 Route::get('payment/khalti/failure', function () {
     return 'Payment Failure';
 });
+
+
+Route::get('payment/connectips', function(\App\Services\ConnectIpsPaymentGateway $paymentGateway){
+    return $paymentGateway->payment([
+        'TXNID' => uniqid(),
+        'TXNDATE' => now()->format('d-m-Y'),
+        'TXNCRNCY' => 'NPR',
+        'TXNAMT' => 1000, // in paisa
+        'REFERENCEID' => 'TEST',
+        'REMARKS' => 'TEST',
+        'PARTICULARS' => 'TEST',
+    ]);
+});
