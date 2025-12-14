@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\ConnectIpsPaymentGateway;
 use App\Services\EsewaPaymentGateway;
 use App\Services\KhaltiPaymentGateway;
 use Illuminate\Http\Request;
@@ -55,7 +56,7 @@ Route::get('payment/khalti/failure', function () {
 });
 
 
-Route::get('payment/connectips', function(\App\Services\ConnectIpsPaymentGateway $paymentGateway){
+Route::get('payment/connectips', function(ConnectIpsPaymentGateway $paymentGateway){
     return $paymentGateway->payment([
         'TXNID' => uniqid(),
         'TXNDATE' => now()->format('d-m-Y'),
@@ -65,4 +66,15 @@ Route::get('payment/connectips', function(\App\Services\ConnectIpsPaymentGateway
         'REMARKS' => 'TEST',
         'PARTICULARS' => 'TEST',
     ]);
+});
+
+Route::get('payment/connectips/success', function(ConnectIpsPaymentGateway $paymentGateway){
+    return $paymentGateway->verify([
+        'referenceId' => 'TEST',
+        'txnAmt' => 1000,
+    ]);
+});
+
+Route::get('payment/connectips/details', function(ConnectIpsPaymentGateway $paymentGateway){
+    return $paymentGateway->detail();
 });

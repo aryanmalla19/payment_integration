@@ -51,6 +51,7 @@ return [
             'appId' => env('CONNECTIPS_APP_ID'),
             'appName' => env('CONNECTIPS_APP_NAME'),
             'privateKeyPath' => env('CONNECTIPS_PRIVATE_KEY_PATH'),
+            'password' => env('CONNECTIPS_MERCHANT_PASSWORD'),
         ],
     ],
 

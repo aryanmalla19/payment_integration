@@ -33,3 +33,19 @@ if(! function_exists('connectips_signature_hash')) {
     }
 
 }
+
+if(! function_exists('connectips_signature_hash_validation')) {
+    function connectips_signature_hash_validation(array $signatureData, string $path): string
+    {
+        $message = "MERCHANTID={$signatureData['merchantId']},APPID={$signatureData['appId']},REFERENCEID={$signatureData['referenceId']},TXNAMT={$signatureData['txnAmt']}";
+
+        $privateKey = openssl_pkey_get_private(
+            file_get_contents(storage_path($path))
+        );
+
+        openssl_sign($message, $signature, $privateKey, OPENSSL_ALGO_SHA256);
+
+        return base64_encode($signature);
+    }
+
+}
